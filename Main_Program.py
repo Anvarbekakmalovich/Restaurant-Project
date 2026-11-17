@@ -238,6 +238,8 @@ class Monitoring:
         total_outcome = sum(item["amount"] for item in self.outcome_list)
         total_days = sum(item["days"] for item in self.income_list)
 
+        grand_income = total_income - total_outcome
+
         if total_days > 0:
             average = total_income / total_days
         else:
@@ -247,6 +249,7 @@ class Monitoring:
         print(f"Balance: {self.balance}")
         print(f"Total income: {total_income}")
         print(f"Total outcome: {total_outcome}")
+        print(f"Grand income (excluding outcomes): {grand_income}")
         print(f"Average daily income (all entries): {average:.2f}")
         print()
 
