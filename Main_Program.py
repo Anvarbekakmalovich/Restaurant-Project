@@ -1,6 +1,6 @@
 #Main Menu
 def Main_menu():
-    print("==== Welcome to Los Pollos Hermanos! ====")
+    print("==== Welcome to Khanate Restaurant! ====")
     print("1. Employees and salaries")
     print("2. Meals")
     print("3. Customer reviews")
@@ -17,19 +17,61 @@ def Main_menu():
 class Employees:
     def __init__(self):
         self.employees = {
-            
+            # 1st floor
+            101: {"name": "Worker1", "profession": "Table wiper", "department": "1st floor", "salary": 1250000},
+            102: {"name": "Worker2", "profession": "Runner", "department": "1st floor", "salary": 1200000},
+            103: {"name": "Worker3", "profession": "Waiter", "department": "1st floor", "salary": 1200000},
+            104: {"name": "Worker4", "profession": "Barman", "department": "1st floor", "salary": 1200000},
+            105: {"name": "Worker5", "profession": "Host", "department": "1st floor", "salary": 11000000},
+            106: {"name": "Worker6", "profession": "Cashier", "department": "1st floor", "salary": 1350000},
+            107: {"name": "Worker7", "profession": "Cashier", "department": "1st floor", "salary": 1350000},
+            # 2nd floor
+            108: {"name": "Worker8", "profession": "Table wiper", "department": "2nd floor", "salary": 1200000},
+            109: {"name": "Worker9", "profession": "Waiter", "department": "2nd floor", "salary": 1200000},
+            110: {"name": "Worker10", "profession": "Waiter", "department": "2nd floor", "salary": 1200000},
+            111: {"name": "Worker11", "profession": "Barman", "department": "2nd floor", "salary": 1200000},
+            112: {"name": "Worker12", "profession": "Runner", "department": "2nd floor", "salary": 1200000},
+            # 3rd floor
+            113: {"name": "Worker13", "profession": "Waiter", "department": "3rd floor", "salary": 1200000},
+            114: {"name": "Worker14", "profession": "Waiter", "department": "3rd floor", "salary": 1200000},
+            115: {"name": "Worker15", "profession": "Runner", "department": "3rd floor", "salary": 1200000},
+            116: {"name": "Worker16", "profession": "Table wiper", "department": "3rd floor", "salary": 1200000},
+            # Media and management
+            117: {"name": "Worker17", "profession": "Media", "department": "Media", "salary": 2000000},
+            118: {"name": "Worker18", "profession": "Media", "department": "Media", "salary": 2000000},
+            119: {"name": "Worker19", "profession": "Manager", "department": "Management", "salary": 12000000},
+            120: {"name": "Worker20", "profession": "Manager", "department": "Management", "salary": 12000000},
+            # Basement
+            121: {"name": "Worker21", "profession": "Chef", "department": "Basement", "salary": 36000000},  
+            122: {"name": "Worker22", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            123: {"name": "Worker23", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            124: {"name": "Worker24", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            125: {"name": "Worker25", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            126: {"name": "Worker26", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            127: {"name": "Worker27", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            128: {"name": "Worker28", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            129: {"name": "Worker29", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            130: {"name": "Worker30", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            131: {"name": "Worker31", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            132: {"name": "Worker32", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            133: {"name": "Worker33", "profession": "Cook", "department": "Basement", "salary": 7000000},
+            134: {"name": "Worker34", "profession": "Dishwasher", "department": "Basement", "salary": 1250000},
+            135: {"name": "Worker35", "profession": "Dishwasher", "department": "Basement", "salary": 1250000},
+            136: {"name": "Worker36", "profession": "Dishwasher", "department": "Basement", "salary": 1250000},
+            137: {"name": "Worker37", "profession": "Dish wiper", "department": "Basement", "salary": 1200000},
+            138: {"name": "Worker38", "profession": "Dish wiper", "department": "Basement", "salary": 1200000},
         }
-        self.next_id = 101
+        self.next_id = 139
 
     def show(self):
         print("==== EMPLOYEES AND SALARIES ====")
-        print("-" * 40)
+        print("-" * 100)
         if not self.employees:
             print("No employees yet.")
-            print("-" * 40)
+            print("-" * 100)
         for emp_id, data in self.employees.items():
-            print(f"ID: {emp_id} | Name: {data['name']} | Department: {data['department']} | Salary: {data['salary']:,}")
-            print("-" * 40)
+            print(f"ID: {emp_id} | Name: {data['name']} | Profession: {data['profession']} | Department: {data['department']} | Salary: {data['salary']:,}")
+            print("-" * 100)
 
     def ask_text(self, text):
         value = input(text).strip()
@@ -55,9 +97,10 @@ class Employees:
 
     def hire(self):
         name = self.ask_text("Enter new employee's full name: ")
+        profession = self.ask_text("Enter new employee's profession: ")
         department = self.ask_text("Enter new employee's department: ")
         salary = self.ask_number("Enter new employee's salary: ")
-        self.employees[self.next_id] = {"name": name, "department": department, "salary": salary}
+        self.employees[self.next_id] = {"name": name, "profession": profession, "department": department, "salary": salary}
         print(f"New employee {name} is hired. ID: {self.next_id}")
         self.next_id += 1
 
@@ -68,10 +111,13 @@ class Employees:
         data = self.employees[emp_id]
         print("Press Enter to keep the old value.")
         name = input(f"Name [{data['name']}]: ").strip()
+        profession = input(f"Profession [{data['profession']}]: ").strip()
         department = input(f"Department [{data['department']}]: ").strip()
         salary = input(f"Salary [{data['salary']:,}]: ").strip()
         if name != "":
             data["name"] = name
+        if profession != "":
+            data["profession"] = profession
         if department != "":
             data["department"] = department
         if salary.isdigit() and int(salary) > 0:
@@ -299,7 +345,198 @@ class Monitoring:
 
 
 #6. Debts
+MONTHS = {
+    "January": 31, "February": 29, "March": 31, "April": 30,
+    "May": 31, "June": 30, "July": 31, "August": 31,
+    "September": 30, "October": 31, "November": 30, "December": 31,
+}
+class Debts:
+    def __init__(self, year=2026, today=18, month="November", total_debts=0):
+        self.debts_list = []
+        self.year = year
+        self.today = today
+        self.month = month
+        self.total_debts = total_debts
 
+    def ask_number(self, text):
+        while True:
+            try:
+                number = float(input(text))
+            except ValueError:
+                print("Please enter a number")
+                continue
+            if number <= 0:
+                print("Amount must be a number greater than 0")
+                continue
+            return number
+
+    def ask_days(self, txt):
+        while True:
+            day = int(input(txt))
+            if day <0:
+                print("Please enter amount of days.")
+                continue
+            return day
+
+    def ask_month(self):
+        while True:
+            month = input("Enter the month of the debt: ").strip().capitalize()
+            if month in MONTHS:
+                return month
+            print("Please enter a valid month name, e.g. March")
+
+    def ask_day(self, txt, max_day):
+        while True:
+            try:
+                day = int(input(txt))
+            except ValueError:
+                print("Please enter a whole number.")
+                continue
+            if not 1 <= day <= max_day:
+                print(f"Day must be between 1 and {max_day}.")
+                continue
+            return day
+            
+
+    def pay_debt(self):
+        if not self.debts_list:
+            print("No debts to pay.")
+            return
+
+        while True:
+            try:
+                all_paid = input("Are all debts paid? yes/no ").lower().strip()
+            except ValueError:
+                print("Please enter YES or NO")
+                continue
+
+            if all_paid == "yes":
+                self.debts_list.clear()
+                print("All debts are paid!")
+                print()
+                return
+            elif all_paid == "no":
+                break
+            print()
+        while True:
+            number = int(self.ask_number("Which debt is paid? "))
+            if not 1 <= number <= len(self.debts_list):
+                print("No debt with that number.")
+                continue
+            break
+            print()
+
+        paid = self.debts_list[number - 1]
+        print(f"Amount: {paid['amount']}")
+        print(f"Debt was taken in {paid['date']} {paid['month']}")
+        if paid["comment"]:
+            print(f"Comment: {paid['comment']}")
+        else:
+            print("--! No comment !--")
+
+        while True:
+            full = input("Is this debt paid fully? (yes/no) ").lower().strip()
+            if full == "yes":
+                self.debts_list.pop(number - 1)
+                print("Debt fully paid and removed.")
+                print()
+                return
+            elif full == "no":
+                while True:
+                    paid_part = self.ask_number("Enter paid amount of debt: ")
+                    if paid_part > paid["amount"]:
+                        print("Paid amount is bigger than the debt.")
+                        print()
+                        continue
+                    break
+                paid["amount"] -= paid_part
+                if paid["amount"] == 0:
+                    self.debts_list.pop(number - 1)
+                    print("Debt fully paid and removed.")
+                else:
+                    print(f"Remaining: {paid['amount']}")
+                return
+            else:
+                print("Only yes or no")
+            print()
+        
+
+    def add_debt(self):
+        amount = self.ask_number("Enter amount of new debt: ")
+        comment = input("Enter the comment (press ENTER to skip): ")
+        print()
+
+        while True:
+            when = input("Was debt got today? (yes/no) ").lower().strip()
+            if when in ("yes", "no"):
+                break
+            print("Only yes or no")
+
+        if when == "yes":
+            day = self.today
+            month = self.month
+        else:
+            month = self.ask_month()
+            day = self.ask_day("Enter the day of the month: ", MONTHS[month])
+
+        self.debts_list.append({"amount": amount, "date": day, "month": month, "comment": comment})
+        print("Debt was added.")
+        print()
+
+        print("All debts:")
+        for i, item in enumerate(self.debts_list, start=1):
+            print(f"{i}. {item['amount']}: {item['date']} {item['month']}")
+            if item["comment"]:
+                print(f"Comment: {item['comment']}")
+            else:
+                print("--! No comment !--")
+        print()
+
+
+    def show_debts(self):
+        self.total_debts = sum(item["amount"] for item in self.debts_list)
+        print("==== DEBTS ====")
+        print(f"Total debts: {self.total_debts}")
+        print()
+        print("==== DEBTS HISTORY ====")
+        if not self.debts_list:
+            print("Khanate has no debts")
+        else:
+            for debt in self.debts_list:
+                print(f"Amount: {debt['amount']}")
+                print(f"Date: {debt['date']} {debt['month']}")
+                if debt["comment"]:
+                    print(f"Comment: {debt['comment']}")
+                else:
+                    print("--! No comment !--")
+        print()
+
+
+    def choice1(self):
+        while True:
+            print("1. Add debt")
+            print("2. Pay debt")
+            print("3. Show Debts")
+            print("0. Exit")
+            try:
+                d = int(input("Choose option 0-3: "))
+            except ValueError:
+                print("Please enter a number (0-3)")
+                print()
+                continue
+            print()
+            
+            if d == 1:
+                self.add_debt()
+            elif d == 2:
+                self.pay_debt()
+            elif d == 3:
+                self.show_debts()
+            elif d == 0:
+                break
+            else:
+                print("Only 4 options (0-3)")
+                print()
 
 
 
@@ -319,7 +556,7 @@ while True:
     elif main_choice == 5:
         Monitoring().choice()
     elif main_choice == 6:
-        print("There will be Debts program")
+        Debts().choice1()
     else:
         print("Good bye.")
         break
