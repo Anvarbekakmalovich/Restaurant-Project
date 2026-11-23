@@ -1,9 +1,3 @@
-import json
-import os
-
-# Saved next to this script, so it works no matter where you run it from
-FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debts.json")
-
 MONTHS = {
     "January": 31, "February": 29, "March": 31, "April": 30,
     "May": 31, "June": 30, "July": 31, "August": 31,
@@ -11,27 +5,11 @@ MONTHS = {
 }
 class Debts:
     def __init__(self, year=2026, today=18, month="November", total_debts=0):
-        self.debts_list = self.load()
+        self.debts_list = []
         self.year = year
         self.today = today
         self.month = month
         self.total_debts = total_debts
-
-    def load(self):
-        if not os.path.exists(FILE):
-            return []
-        try:
-            with open(FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-        except (json.JSONDecodeError, OSError):
-            print("Could not read debts.json, starting with an empty list.")
-            print()
-            return []
-        return data if isinstance(data, list) else []
-
-    def save(self):
-        with open(FILE, "w", encoding="utf-8") as f:
-            json.dump(self.debts_list, f, indent=4, ensure_ascii=False)
 
     def ask_number(self, text):
         while True:
@@ -93,12 +71,13 @@ class Debts:
             elif all_paid == "no":
                 break
             print()
-
-        number = int(self.ask_number("Which debt is paid? "))
-        if not 1 <= number <= len(self.debts_list):
-            print("No debt with that number.")
-            return
-        print()
+        while True:
+            number = int(self.ask_number("Which debt is paid? "))
+            if not 1 <= number <= len(self.debts_list):
+                print("No debt with that number.")
+                continue
+            break
+            print()
 
         paid = self.debts_list[number - 1]
         print(f"Amount: {paid['amount']}")
@@ -199,10 +178,8 @@ class Debts:
             
             if d == 1:
                 self.add_debt()
-                self.save()
             elif d == 2:
                 self.pay_debt()
-                self.save()
             elif d == 3:
                 self.show_debts()
             elif d == 0:
