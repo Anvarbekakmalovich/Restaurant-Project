@@ -14,35 +14,34 @@ def Main_menu():
 
 
 
-
 #1. Employees and Salaries
 class Employees:
     def __init__(self):
         self.employees = {
             # 1st floor
-            101: {"name": "Worker1", "profession": "Table wiper", "department": "1st floor", "salary": 1250000},
-            102: {"name": "Worker2", "profession": "Runner", "department": "1st floor", "salary": 1200000},
-            103: {"name": "Worker3", "profession": "Waiter", "department": "1st floor", "salary": 1200000},
-            104: {"name": "Worker4", "profession": "Barman", "department": "1st floor", "salary": 1200000},
+            101: {"name": "Worker1", "profession": "Table wiper", "department": "1st floor", "salary": 6750000},
+            102: {"name": "Worker2", "profession": "Runner", "department": "1st floor", "salary": 5400000},
+            103: {"name": "Worker3", "profession": "Waiter", "department": "1st floor", "salary": 5400000},
+            104: {"name": "Worker4", "profession": "Barman", "department": "1st floor", "salary": 5400000},
             105: {"name": "Worker5", "profession": "Host", "department": "1st floor", "salary": 11000000},
-            106: {"name": "Worker6", "profession": "Cashier", "department": "1st floor", "salary": 1350000},
-            107: {"name": "Worker7", "profession": "Cashier", "department": "1st floor", "salary": 1350000},
+            106: {"name": "Worker6", "profession": "Cashier", "department": "1st floor", "salary": 9450000},
+            107: {"name": "Worker7", "profession": "Cashier", "department": "1st floor", "salary": 9450000},
             # 2nd floor
-            108: {"name": "Worker8", "profession": "Table wiper", "department": "2nd floor", "salary": 1200000},
-            109: {"name": "Worker9", "profession": "Waiter", "department": "2nd floor", "salary": 1200000},
-            110: {"name": "Worker10", "profession": "Waiter", "department": "2nd floor", "salary": 1200000},
-            111: {"name": "Worker11", "profession": "Barman", "department": "2nd floor", "salary": 1200000},
-            112: {"name": "Worker12", "profession": "Runner", "department": "2nd floor", "salary": 1200000},
+            108: {"name": "Worker8", "profession": "Table wiper", "department": "2nd floor", "salary": 5400000},
+            109: {"name": "Worker9", "profession": "Waiter", "department": "2nd floor", "salary": 5400000},
+            110: {"name": "Worker10", "profession": "Waiter", "department": "2nd floor", "salary": 5400000},
+            111: {"name": "Worker11", "profession": "Barman", "department": "2nd floor", "salary": 5400000},
+            112: {"name": "Worker12", "profession": "Runner", "department": "2nd floor", "salary": 5400000},
             # 3rd floor
-            113: {"name": "Worker13", "profession": "Waiter", "department": "3rd floor", "salary": 1200000},
-            114: {"name": "Worker14", "profession": "Waiter", "department": "3rd floor", "salary": 1200000},
-            115: {"name": "Worker15", "profession": "Runner", "department": "3rd floor", "salary": 1200000},
-            116: {"name": "Worker16", "profession": "Table wiper", "department": "3rd floor", "salary": 1200000},
+            113: {"name": "Worker13", "profession": "Waiter", "department": "3rd floor", "salary": 5400000},
+            114: {"name": "Worker14", "profession": "Waiter", "department": "3rd floor", "salary": 5400000},
+            115: {"name": "Worker15", "profession": "Runner", "department": "3rd floor", "salary": 5400000},
+            116: {"name": "Worker16", "profession": "Table wiper", "department": "3rd floor", "salary": 5400000},
             # Media and management
-            117: {"name": "Worker17", "profession": "Media", "department": "Media", "salary": 2000000},
-            118: {"name": "Worker18", "profession": "Media", "department": "Media", "salary": 2000000},
-            119: {"name": "Worker19", "profession": "Manager", "department": "Management", "salary": 12000000},
-            120: {"name": "Worker20", "profession": "Manager", "department": "Management", "salary": 12000000},
+            117: {"name": "Worker17", "profession": "Media", "department": "Media", "salary": 3000000},
+            118: {"name": "Worker18", "profession": "Media", "department": "Media", "salary": 3000000},
+            119: {"name": "Worker19", "profession": "Manager", "department": "Management", "salary": 17000000},
+            120: {"name": "Worker20", "profession": "Manager", "department": "Management", "salary": 17000000},
             # Basement
             121: {"name": "Worker21", "profession": "Chef", "department": "Basement", "salary": 36000000},  
             122: {"name": "Worker22", "profession": "Cook", "department": "Basement", "salary": 7000000},
@@ -57,11 +56,11 @@ class Employees:
             131: {"name": "Worker31", "profession": "Cook", "department": "Basement", "salary": 7000000},
             132: {"name": "Worker32", "profession": "Cook", "department": "Basement", "salary": 7000000},
             133: {"name": "Worker33", "profession": "Cook", "department": "Basement", "salary": 7000000},
-            134: {"name": "Worker34", "profession": "Dishwasher", "department": "Basement", "salary": 1250000},
-            135: {"name": "Worker35", "profession": "Dishwasher", "department": "Basement", "salary": 1250000},
-            136: {"name": "Worker36", "profession": "Dishwasher", "department": "Basement", "salary": 1250000},
-            137: {"name": "Worker37", "profession": "Dish wiper", "department": "Basement", "salary": 1200000},
-            138: {"name": "Worker38", "profession": "Dish wiper", "department": "Basement", "salary": 1200000},
+            134: {"name": "Worker34", "profession": "Dishwasher", "department": "Basement", "salary": 6750000},
+            135: {"name": "Worker35", "profession": "Dishwasher", "department": "Basement", "salary": 6750000},
+            136: {"name": "Worker36", "profession": "Dishwasher", "department": "Basement", "salary": 6750000},
+            137: {"name": "Worker37", "profession": "Dish wiper", "department": "Basement", "salary": 5400000},
+            138: {"name": "Worker38", "profession": "Dish wiper", "department": "Basement", "salary": 5400000},
         }
         self.next_id = 139
 
@@ -80,7 +79,7 @@ class Employees:
         while value == "":
             print("This cannot be empty.")
             value = input(text).strip()
-        return value
+        return value 
 
     def ask_number(self, text):
         value = input(text).strip()
@@ -243,9 +242,9 @@ class ReviewList:
             print()
             return
 
-        print("==================================================")
+        print("="*50)
         print("         CUSTOMER REVIEW LIST (Khanate)")
-        print("==================================================")
+        print("="*50)
 
         for i, item in enumerate(self.reviews, start=1):
             if item["author"] != "":
@@ -273,26 +272,30 @@ class ReviewList:
             if item["response"] != "":
                 print(f"    -> Response: {item['response']}")
 
-            print("--------------------------------------------------")
+            print("-"*50)
         print()
 
     def respond_menu(self):
         self.show_reviews()
-        try:
-            review_number = int(input("Enter the review number to respond to: "))
-        except ValueError:
-            print("Please enter a valid number!")
-            print()
-            return
+        while True:
+            try:
+                review_number = int(input("Enter the review number to respond to (0 to exit): "))
+            except ValueError:
+                print("Please enter a valid number!")
+                print()
+                continue
 
-        if 1 <= review_number <= len(self.reviews):
-            reply_text = input("Enter your response: ")
-            self.reviews[review_number - 1]["response"] = reply_text
-            print("Response added successfully!")
-            print()
-        else:
-            print("Invalid review number!")
-            print()
+            if 1 <= review_number <= len(self.reviews):
+                reply_text = input("Enter your response: ")
+                self.reviews[review_number - 1]["response"] = reply_text
+                print("Response added successfully!")
+                print()
+                break
+            elif review_number == 0:
+                break
+            else:
+                print("Invalid review number!")
+                print()
 
     def show_responses(self):
         has_response = False
@@ -306,9 +309,9 @@ class ReviewList:
             print()
             return
 
-        print("==================================================")
-        print("           CUSTOMER RESPONSES (Khanate)")
-        print("==================================================")
+        print("="*50)
+        print("            RESPONSES (Khanate)")
+        print("="*50)
 
         for i, item in enumerate(self.reviews, start=1):
             if item["response"] != "":
@@ -335,7 +338,7 @@ class ReviewList:
                     if current_line != "":
                         print("   ", current_line)
 
-                print("--------------------------------------------------")
+                print("-"*50)
         print()
 
     def choice(self):
@@ -368,8 +371,150 @@ class ReviewList:
 
 
 #4. Weaknesses
+class Weaknesses:
+    def __init__(self):
+        self.problems = [
+            "Several chairs are broken",
+            "Old menu design",
+            "Old design of a building",
+            "lack of space for children playground in the ground floor",
+            "Lack of waiters",
+            "Lack of cleaners",
+            "Poor ventilation in the kitchen",
+            "Not enough parking spaces",
+            "Weak Wi-Fi signal",
+            "Noisy air conditioning"
+        ]
+        self.history = []  
 
+    def ask_solution(self, problem):
+        while True:
+            solution = input(f'How was "{problem}" solved?: ').strip()
+            if solution == "":
+                print("Please enter a solution")
+                continue
+            return solution
 
+    def show(self):
+        if not self.problems:
+            print("--! No Problems found !--")
+            print()
+        else:
+            print("==== WEAKNESSES ====")
+            for i, problem in enumerate(self.problems, start=1):
+                print(f"{i}. {problem}")
+            print("-" * 40)
+            print()
+
+    def show_history(self):
+        if not self.history:
+            print(" ==== HISTORY IS EMPTY ==== ")
+            print()
+            return
+        print(" ==== HISTORY ==== ")
+        for i, (problem, solution) in enumerate(self.history, start=1):
+            print(f"{i}. Problem: {problem}")
+            print(f"   Solution: {solution}")
+        print("-" * 40)
+        print()
+
+    def solve_all(self):
+        if not self.problems:
+            print("--! No problems found !--")
+            print()
+            return
+        while True:
+            answer = input("Mark all problems as solved? (yes/no): ").strip().lower()
+            if answer == "yes":
+                for problem in self.problems:                 
+                    solution = self.ask_solution(problem)     
+                    self.history.append((problem, solution))  
+                self.problems.clear()
+                print("All problems are solved")
+                print()
+                break
+            elif answer == "no":
+                print("Problems are not deleted.")
+                print()
+                break
+            else:
+                print("Please enter only YES or NO")
+
+    def solve_one(self):
+        if not self.problems:
+            print("--! No problems found !--")
+            print()
+            return
+        while True:
+            try:
+                number = int(input("Which problem is solved? (0 to exit): "))
+            except ValueError:
+                print("Please enter only number")
+                continue
+            if number == 0:
+                break
+            elif 1 <= number <= len(self.problems):
+                print()
+                print(self.problems[number-1])
+                while True:
+                    sure = input("Is that problem solved? (yes/no): ").strip().lower() 
+                    if sure == "yes":
+                        problem = self.problems[number - 1]       
+                        solution = self.ask_solution(problem)     
+                        self.history.append((problem, solution))  
+                        self.problems.pop(number - 1)
+                        print("Problem is solved")
+                        print()
+                        break
+                    elif sure == "no":
+                        print("Problem is not solved.")
+                        break
+                    else:
+                        print("Please enter yes or no.")
+                if not self.problems:
+                    print("--! All problems are solved !--")
+                    print()
+                    break
+            else:
+                print("Problem is not found")
+
+    def add(self):
+        while True:
+            text = input("Enter new weakness: ").strip()
+            if text == "":
+                print("Please enter a weakness")
+                print()
+                continue
+            self.problems.append(text)
+            print("Weakness is added")
+            print()
+            break
+
+    def run(self):
+        while True:
+            print()
+            self.show()
+            print()
+            print("1 Mark all problems as solved")
+            print("2 Mark a problem as solved")
+            print("3 Add a weakness")
+            print("4 Show history")              
+            print("0 Back")
+            print()
+            choice = input("Choose: ").strip()
+
+            if choice == "1":
+                self.solve_all()
+            elif choice == "2":
+                self.solve_one()
+            elif choice == "3":
+                self.add()
+            elif choice == "4":                  
+                self.show_history()             
+            elif choice == "0":
+                return
+            else:
+                print("Please choose 0-4")       
 
 
 
@@ -619,8 +764,8 @@ class Debts:
             if not 1 <= number <= len(self.debts_list):
                 print("No debt with that number.")
                 continue
-            break
             print()
+            break
 
         paid = self.debts_list[number - 1]
         print(f"Amount: {paid['amount']}")
@@ -632,6 +777,7 @@ class Debts:
 
         while True:
             full = input("Is this debt paid fully? (yes/no) ").lower().strip()
+            print()
             if full == "yes":
                 self.debts_list.pop(number - 1)
                 print("Debt fully paid and removed.")
@@ -645,12 +791,17 @@ class Debts:
                         print()
                         continue
                     break
+                paid_percent = 100/paid["amount"] * paid_part
                 paid["amount"] -= paid_part
                 if paid["amount"] == 0:
                     self.debts_list.pop(number - 1)
                     print("Debt fully paid and removed.")
+                    print()
                 else:
+                    print()
+                    print(f"Debt {paid_percent:.2f}% paid")
                     print(f"Remaining: {paid['amount']}")
+                    print()
                 return
             else:
                 print("Only yes or no")
@@ -705,6 +856,7 @@ class Debts:
                     print(f"Comment: {debt['comment']}")
                 else:
                     print("--! No comment !--")
+                print("-"*30)
         print()
 
 
@@ -740,19 +892,24 @@ class Debts:
 #0. Main Menu program
 while True:
     Main_menu()
-    main_choice = int(input("Enter the option 0-6: "))
-    if main_choice == 1:
-        Employees().run()
-    elif main_choice == 2:
-        print("There will be Meals program")
-    elif main_choice == 3:
-        ReviewList().choice()
-    elif main_choice == 4:
-        print("There will be Weaknesses program")
-    elif main_choice == 5:
-        Monitoring().choice()
-    elif main_choice == 6:
-        Debts().choice1()
-    else:
-        print("Good bye.")
-        break
+    try:
+        main_choice = int(input("Enter the option 0-6: "))
+        if main_choice == 1:
+            Employees().run()
+        elif main_choice == 2:
+            print("There will be Meals program")
+        elif main_choice == 3:
+            ReviewList().choice()
+        elif main_choice == 4:
+            Weaknesses().run()
+        elif main_choice == 5:
+            Monitoring().choice()
+        elif main_choice == 6:
+            Debts().choice1()
+        elif main_choice == 0:
+            print("Good bye.")
+            break
+        else:
+            print("Please enter a number 0-6")
+    except ValueError:
+        print("Please enter a number 0-6")
