@@ -73,15 +73,15 @@ class ReviewList:
             print()
             return
 
-        print("==================================================")
+        print("="*50)
         print("         CUSTOMER REVIEW LIST (Khanate)")
-        print("==================================================")
+        print("="*50)
 
         for i, item in enumerate(self.reviews, start=1):
             if item["author"] != "":
                 print(f"{i}. {item['author']}")
             else:
-                print(f"{i}.")
+                print(f"{i}. Anonymous")
 
             print(f"    Rating: {item['rating']} | Date: {item['date']}")
 
@@ -103,26 +103,44 @@ class ReviewList:
             if item["response"] != "":
                 print(f"    -> Response: {item['response']}")
 
-            print("--------------------------------------------------")
+            print("-"*50)
         print()
 
     def respond_menu(self):
         self.show_reviews()
-        try:
-            review_number = int(input("Enter the review number to respond to: "))
-        except ValueError:
-            print("Please enter a valid number!")
-            print()
-            return
+        while True:
+            try:
+                review_number = int(input("Enter the review number to respond to (0 to exit): "))
+            except ValueError:
+                print("Please enter a valid number!")
+                print()
+                continue
 
-        if 1 <= review_number <= len(self.reviews):
-            reply_text = input("Enter your response: ")
-            self.reviews[review_number - 1]["response"] = reply_text
-            print("Response added successfully!")
-            print()
-        else:
-            print("Invalid review number!")
-            print()
+            if 1 <= review_number <= len(self.reviews):
+                review = self.reviews[review_number - 1]
+                if review["response"] != "":
+                    while True:
+                        answer = input("This review already has a response. Replace it? (yes/no): ").strip().lower()
+                        if answer in ("yes", "no"):
+                            break
+                        print("Please enter only yes or no.")
+                    if answer == "no":
+                        print("Cancelled.")
+                        print()
+                        break
+                reply_text = input("Enter your response: ").strip()
+                while reply_text == "":
+                    print("Response cannot be empty.")
+                    reply_text = input("Enter your response: ").strip()
+                review["response"] = reply_text
+                print("Response added successfully!")
+                print()
+                break
+            elif review_number == 0:
+                break
+            else:
+                print("Invalid review number!")
+                print()
 
     def show_responses(self):
         has_response = False
@@ -136,16 +154,16 @@ class ReviewList:
             print()
             return
 
-        print("==================================================")
-        print("           CUSTOMER RESPONSES (Khanate)")
-        print("==================================================")
+        print("="*50)
+        print("            RESPONSES (Khanate)")
+        print("="*50)
 
         for i, item in enumerate(self.reviews, start=1):
             if item["response"] != "":
                 if item["author"] != "":
                     print(f"{i}. {item['author']}")
                 else:
-                    print(f"{i}.")
+                    print(f"{i}. Anonymous")
 
                 print(f"    Rating: {item['rating']} | Date: {item['date']}")
                 print("    Response:")
@@ -165,15 +183,15 @@ class ReviewList:
                     if current_line != "":
                         print("   ", current_line)
 
-                print("--------------------------------------------------")
+                print("-"*50)
         print()
 
-    def choice(self):
+    def run(self):
         while True:
-            print("1. Show Reviews")
-            print("2. Respond to Review")
-            print("3. Show Responses")
-            print("0. Exit")
+            print("1. Show reviews")
+            print("2. Respond to review")
+            print("3. Show responses")
+            print("0. Back")
             try:
                 c = int(input("Choose option 0-3: "))
             except ValueError:
@@ -196,5 +214,4 @@ class ReviewList:
 
 
 if __name__ == "__main__":
-    app = ReviewList()
-    app.choice()
+    ReviewList().run()
