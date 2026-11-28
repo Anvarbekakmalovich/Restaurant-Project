@@ -13,6 +13,7 @@ def Main_menu():
 
 
 
+
 #1. Employees and Salaries
 class Employees:
     def __init__(self):
@@ -42,7 +43,7 @@ class Employees:
             119: {"name": "Worker19", "profession": "Manager", "department": "Management", "salary": 17000000},
             120: {"name": "Worker20", "profession": "Manager", "department": "Management", "salary": 17000000},
             # Basement
-            121: {"name": "Worker21", "profession": "Chef", "department": "Basement", "salary": 36000000},  
+            121: {"name": "Worker21", "profession": "Chef", "department": "Basement", "salary": 36000000},
             122: {"name": "Worker22", "profession": "Cook", "department": "Basement", "salary": 7000000},
             123: {"name": "Worker23", "profession": "Cook", "department": "Basement", "salary": 7000000},
             124: {"name": "Worker24", "profession": "Cook", "department": "Basement", "salary": 7000000},
@@ -78,30 +79,30 @@ class Employees:
         while value == "":
             print("This cannot be empty.")
             value = input(text).strip()
-        return value 
+        return value
 
     def ask_number(self, text):
         value = input(text).strip()
-        while not (value.isdigit() and int(value) > 0):
+        while not (value.isdecimal() and int(value) > 0):
             print("Please enter a number greater than 0.")
             value = input(text).strip()
         return int(value)
 
     def ask_id(self):
         value = input("Enter employee ID (0 to cancel): ").strip()
-        if value.isdigit() and int(value) in self.employees:
+        if value.isdecimal() and int(value) in self.employees:
             return int(value)
         if value != "0":
             print("There is no employee with this ID.")
         return None
 
     def hire(self):
-        name = self.ask_text("Enter new employee's full name: ")
-        profession = self.ask_text("Enter new employee's profession: ")
-        department = self.ask_text("Enter new employee's department: ")
-        salary = self.ask_number("Enter new employee's salary: ")
+        name = self.ask_text("Enter the new employee's full name: ")
+        profession = self.ask_text("Enter the new employee's profession: ")
+        department = self.ask_text("Enter the new employee's department: ")
+        salary = self.ask_number("Enter the new employee's salary: ")
         self.employees[self.next_id] = {"name": name, "profession": profession, "department": department, "salary": salary}
-        print(f"New employee {name} is hired. ID: {self.next_id}")
+        print(f"New employee {name} has been hired. ID: {self.next_id}")
         self.next_id += 1
 
     def edit(self):
@@ -120,30 +121,34 @@ class Employees:
             data["profession"] = profession
         if department != "":
             data["department"] = department
-        if salary.isdigit() and int(salary) > 0:
+        if salary.isdecimal() and int(salary) > 0:
             data["salary"] = int(salary)
         elif salary != "":
             print("Salary was not changed: it must be a number greater than 0.")
-        print(f"Employee {emp_id} is updated.")
+        print(f"Employee {emp_id} has been updated.")
 
     def fire(self):
         emp_id = self.ask_id()
         if emp_id is None:
             return
         name = self.employees[emp_id]["name"]
-        answer = input(f"Fire {name}? (yes/no): ").strip().lower()
-        if answer == "yes":
-            del self.employees[emp_id]
-            print(f"{name} is fired.")
-        else:
-            print("Cancelled.")
+        while True:
+            answer = input(f"Fire {name}? (yes/no): ").strip().lower()
+            if answer == "yes":
+                del self.employees[emp_id]
+                print(f"{name} has been fired.")
+                return
+            if answer == "no":
+                print("Cancelled.")
+                return
+            print("Please enter only yes or no.")
 
     def run(self):
         while True:
             self.show()
-            print("1. Hire Employee")
-            print("2. Edit Employee")
-            print("3. Fire Employee")
+            print("1. Hire employee")
+            print("2. Edit employee")
+            print("3. Fire employee")
             print("0. Back")
             choice = input("Enter command (0-3): ").strip()
             if choice == "1":
@@ -155,12 +160,185 @@ class Employees:
             elif choice == "0":
                 break
             else:
-                print("There are 4 options only!")
+                print("There are only 4 options!")
 
 
 
 #2. Meals program
+class Meals:
+    def __init__(self):
+        self.menu = {
+            "Дары моря": {
+                "salmon_steak": {"name": "Стейк из лосося", "price": 190000},
+                "dorado": {"name": "Дорадо со спаржей", "price": 90000},
+                "rice": {"name": "Черная треска с диким рисом", "price": 160000},
+                "set_seafood": {"name": "Khanate seafood set", "price": 165000},
+                "rulet": {"name": "Рулет Си-Боль", "price": 180000},
+            },
+            "Паста": {
+                "trufel": {"name": "Паста с трюфельным маслом", "price": 190000},
+                "alfredo": {"name": "Паста альфредо", "price": 90000},
+                "bolonze": {"name": "Болоньезе с бурратой", "price": 160000},
+                "karakat": {"name": "Паста с чернилами каракатицы", "price": 220000},
+            },
+            "Стейк": {
+                "sichimi": {"name": "Стейк Си-чими", "price": 160000},
+                "ribay": {"name": "Стейк Khanate Рибай", "price": 320000},
+                "bonsteyk": {"name": "Бон стейк", "price": 175000},
+                "fistash": {"name": "Каре ягнёнка с фисташками", "price": 180000},
+                "karry": {"name": "Цыпленок карри", "price": 130000},
+                "kuska": {"name": "Кусковой шашлык (говядина) 100 г", "price": 20000},
+                "barani": {"name": "Кусковой шашлык (баранина) 100 г", "price": 20000},
+                "chik": {"name": "Куриная грудка 100 г", "price": 16000},
+                "kril": {"name": "Куриные крылья 150 г", "price": 18000},
+                "sheep": {"name": "Семечки из баранины 100 г", "price": 22000},
+                "kebab": {"name": "Сетка кабоб 300 г", "price": 110000},
+                "koreka": {"name": "Баранья корейка 350 г", "price": 140000},
+                "mix": {"name": "Ханский микс", "price": 250000},
+                "mant": {"name": "Манты с говядиной 6 шт", "price": 35000},
+                "xan": {"name": "Манты ханские 20 шт", "price": 55000},
+            },
+        }
 
+    def get_items(self):
+        result = []
+        for category, items in self.menu.items():
+            for key, meal in items.items():
+                result.append((category, key, meal))
+        return result
+
+    def show_list(self):
+        if not self.get_items():
+            print("No meals yet.")
+            return
+        number = 1
+        for category, items in self.menu.items():
+            if not items:
+                continue
+            print(category + ":")
+            for key, meal in items.items():
+                print(f"  {number}. {meal['name']} - {meal['price']:,}")
+                number += 1
+            print()
+
+    @staticmethod
+    def read_price(text):
+        """Return a positive int price, or None if the input is invalid."""
+        price = input(text).strip()
+        if price.isdecimal() and int(price) > 0:
+            return int(price)
+        return None
+
+    def ask_number(self, text):
+        items = self.get_items()
+        if not items:
+            print("No meals yet.")
+            return 0
+        number = input(text).strip()
+        if number.isdecimal() and 1 <= int(number) <= len(items):
+            return int(number)
+        if number != "0":
+            print("Incorrect number.")
+        return 0
+
+    def make_key(self, category, name):
+        base = name.lower().replace(" ", "_")
+        key, n = base, 2
+        while key in self.menu[category]:
+            key = f"{base}_{n}"
+            n += 1
+        return key
+
+    def add_meal(self):
+        while True:
+            categories = list(self.menu.keys())
+            for i, category in enumerate(categories, 1):
+                print(f"{i}. {category}")
+            choice = input(f"Which category (1-{len(categories)}, 0 to cancel): ").strip()
+            if choice == "0":
+                print("Cancelled.")
+                return
+            if not (choice.isdecimal() and 1 <= int(choice) <= len(categories)):
+                print("Incorrect category.")
+                continue
+            category = categories[int(choice) - 1]
+            while True:
+                name = input("Name: ").strip()
+                if not name:
+                    print("Name cannot be empty.")
+                    continue
+                break
+            while True:
+                price = self.read_price("Price: ")
+                if price is None:
+                    print("Price must be a positive whole number.")
+                    continue
+                break
+
+            key = self.make_key(category, name)
+            self.menu[category][key] = {"name": name, "price": price}
+            print("Meal added.")
+            break
+
+    def edit_meal(self):
+        number = self.ask_number("Which meal to edit (0 to cancel): ")
+        if number == 0:
+            return
+        category, key, meal = self.get_items()[number - 1]
+        name = input(f"New name ({meal['name']}), Enter to keep: ").strip()
+        price_text = input(f"New price ({meal['price']:,}), Enter to keep: ").strip()
+
+        new_price = meal["price"]
+        if price_text:
+            if price_text.isdecimal() and int(price_text) > 0:
+                new_price = int(price_text)
+            else:
+                print("Price must be a positive whole number. Nothing changed.")
+                return
+        if name:
+            meal["name"] = name
+        meal["price"] = new_price
+        print("Meal updated.")
+
+    def remove_meal(self):
+        number = self.ask_number("Which meal to remove (0 to cancel): ")
+        if number == 0:
+            return
+        category, key, meal = self.get_items()[number - 1]
+        while True:
+            answer = input(f"Remove {meal['name']}? (yes/no): ").lower().strip()
+            if answer == "yes":
+                self.menu[category].pop(key)
+                print("Meal removed.")
+                return
+            if answer == "no":
+                print("Cancelled.")
+                return
+            print("Please enter only yes or no.")
+
+    def run(self):
+        self.show_list()
+        while True:
+            print()
+            print("1. Edit meal")
+            print("2. Add meal")
+            print("3. Remove meal")
+            print("4. Show menu")
+            print("0. Back")
+            choice = input("Choose one: ").strip()
+
+            if choice == "1":
+                self.edit_meal()
+            elif choice == "2":
+                self.add_meal()
+            elif choice == "3":
+                self.remove_meal()
+            elif choice == "4":
+                self.show_list()
+            elif choice == "0":
+                break
+            else:
+                print("Incorrect choice.")
 
 
 
@@ -249,7 +427,7 @@ class ReviewList:
             if item["author"] != "":
                 print(f"{i}. {item['author']}")
             else:
-                print(f"{i}.")
+                print(f"{i}. Anonymous")
 
             print(f"    Rating: {item['rating']} | Date: {item['date']}")
 
@@ -285,8 +463,22 @@ class ReviewList:
                 continue
 
             if 1 <= review_number <= len(self.reviews):
-                reply_text = input("Enter your response: ")
-                self.reviews[review_number - 1]["response"] = reply_text
+                review = self.reviews[review_number - 1]
+                if review["response"] != "":
+                    while True:
+                        answer = input("This review already has a response. Replace it? (yes/no): ").strip().lower()
+                        if answer in ("yes", "no"):
+                            break
+                        print("Please enter only yes or no.")
+                    if answer == "no":
+                        print("Cancelled.")
+                        print()
+                        break
+                reply_text = input("Enter your response: ").strip()
+                while reply_text == "":
+                    print("Response cannot be empty.")
+                    reply_text = input("Enter your response: ").strip()
+                review["response"] = reply_text
                 print("Response added successfully!")
                 print()
                 break
@@ -317,7 +509,7 @@ class ReviewList:
                 if item["author"] != "":
                     print(f"{i}. {item['author']}")
                 else:
-                    print(f"{i}.")
+                    print(f"{i}. Anonymous")
 
                 print(f"    Rating: {item['rating']} | Date: {item['date']}")
                 print("    Response:")
@@ -340,12 +532,12 @@ class ReviewList:
                 print("-"*50)
         print()
 
-    def choice(self):
+    def run(self):
         while True:
-            print("1. Show Reviews")
-            print("2. Respond to Review")
-            print("3. Show Responses")
-            print("0. Exit")
+            print("1. Show reviews")
+            print("2. Respond to review")
+            print("3. Show responses")
+            print("0. Back")
             try:
                 c = int(input("Choose option 0-3: "))
             except ValueError:
@@ -375,8 +567,8 @@ class Weaknesses:
         self.problems = [
             "Several chairs are broken",
             "Old menu design",
-            "Old design of a building",
-            "lack of space for children playground in the ground floor",
+            "Outdated building design",
+            "Lack of space for a children's playground on the ground floor",
             "Lack of waiters",
             "Lack of cleaners",
             "Poor ventilation in the kitchen",
@@ -384,19 +576,21 @@ class Weaknesses:
             "Weak Wi-Fi signal",
             "Noisy air conditioning"
         ]
-        self.history = []  
+        self.history = []
 
     def ask_solution(self, problem):
         while True:
-            solution = input(f'How was "{problem}" solved?: ').strip()
+            solution = input(f'How was "{problem}" solved? (0 to stop): ').strip()
+            if solution == "0":
+                return ""
             if solution == "":
-                print("Please enter a solution")
+                print("Please enter a solution.")
                 continue
             return solution
 
     def show(self):
         if not self.problems:
-            print("--! No Problems found !--")
+            print("--! No problems found !--")
             print()
         else:
             print("==== WEAKNESSES ====")
@@ -425,19 +619,26 @@ class Weaknesses:
         while True:
             answer = input("Mark all problems as solved? (yes/no): ").strip().lower()
             if answer == "yes":
-                for problem in self.problems:                 
-                    solution = self.ask_solution(problem)     
-                    self.history.append((problem, solution))  
-                self.problems.clear()
-                print("All problems are solved")
+                solved = 0
+                for problem in self.problems:
+                    solution = self.ask_solution(problem)
+                    if solution == "":
+                        break
+                    self.history.append((problem, solution))
+                    solved += 1
+                self.problems = self.problems[solved:]
+                if self.problems:
+                    print(f"Stopped. {solved} problem(s) marked as solved.")
+                else:
+                    print("All problems are solved.")
                 print()
                 break
             elif answer == "no":
-                print("Problems are not deleted.")
+                print("No problems were marked as solved.")
                 print()
                 break
             else:
-                print("Please enter only YES or NO")
+                print("Please enter only yes or no.")
 
     def solve_one(self):
         if not self.problems:
@@ -448,7 +649,7 @@ class Weaknesses:
             try:
                 number = int(input("Which problem is solved? (0 to exit): "))
             except ValueError:
-                print("Please enter only number")
+                print("Please enter numbers only.")
                 continue
             if number == 0:
                 break
@@ -456,36 +657,43 @@ class Weaknesses:
                 print()
                 print(self.problems[number-1])
                 while True:
-                    sure = input("Is that problem solved? (yes/no): ").strip().lower() 
+                    sure = input("Is that problem solved? (yes/no): ").strip().lower()
                     if sure == "yes":
-                        problem = self.problems[number - 1]       
-                        solution = self.ask_solution(problem)     
-                        self.history.append((problem, solution))  
+                        problem = self.problems[number - 1]
+                        solution = self.ask_solution(problem)
+                        if solution == "":
+                            print("Cancelled.")
+                            break
+                        self.history.append((problem, solution))
                         self.problems.pop(number - 1)
-                        print("Problem is solved")
+                        print("Problem marked as solved.")
                         print()
                         break
                     elif sure == "no":
                         print("Problem is not solved.")
                         break
                     else:
-                        print("Please enter yes or no.")
+                        print("Please enter only yes or no.")
                 if not self.problems:
                     print("--! All problems are solved !--")
                     print()
                     break
             else:
-                print("Problem is not found")
+                print("Problem not found.")
 
     def add(self):
         while True:
             text = input("Enter new weakness: ").strip()
             if text == "":
-                print("Please enter a weakness")
+                print("Please enter a weakness.")
                 print()
                 continue
+            if text.lower() in [problem.lower() for problem in self.problems]:
+                print("This weakness is already on the list.")
+                print()
+                return
             self.problems.append(text)
-            print("Weakness is added")
+            print("Weakness added.")
             print()
             break
 
@@ -494,11 +702,11 @@ class Weaknesses:
             print()
             self.show()
             print()
-            print("1 Mark all problems as solved")
-            print("2 Mark a problem as solved")
-            print("3 Add a weakness")
-            print("4 Show history")              
-            print("0 Back")
+            print("1. Mark all problems as solved")
+            print("2. Mark a problem as solved")
+            print("3. Add a weakness")
+            print("4. Show history")
+            print("0. Back")
             print()
             choice = input("Choose: ").strip()
 
@@ -508,110 +716,126 @@ class Weaknesses:
                 self.solve_one()
             elif choice == "3":
                 self.add()
-            elif choice == "4":                  
-                self.show_history()             
+            elif choice == "4":
+                self.show_history()
             elif choice == "0":
                 return
             else:
-                print("Please choose 0-4")       
+                print("Please choose 0-4")
 
 
 
 #5. Monitoring
 DAYS = {"day": 1, "week": 7, "month": 30, "year": 365}
+MONTHS = {
+    "January": 31, "February": 28, "March": 31, "April": 30,
+    "May": 31, "June": 30, "July": 31, "August": 31,
+    "September": 30, "October": 31, "November": 30, "December": 31,
+}
 
 
 class Monitoring:
     def __init__(self, year=2026, balance=0):
         self.balance = balance
         self.year = year
-        self.income_list = []   
-        self.outcome_list = []  
+        self.income_list = []
+        self.outcome_list = []
 
     def ask_number(self, text):
         while True:
-            number = float(input(text))
-            if number <= 0 or number == float("inf"):
-                print("Amount must be a number greater than 0")
+            number = input(text).strip()
+            if not (number.isdecimal() and int(number) > 0):
+                print("Amount must be a whole number greater than 0.")
                 continue
-            return number
+            return int(number)
 
     def ask_year(self):
         while True:
-            answer = input("Is this income for current year? (yes/no) ").lower().strip()
+            answer = input("Is this income for the current year? (yes/no) ").lower().strip()
             if answer == "yes":
                 return self.year
             elif answer == "no":
-                year = int(input("Enter the year of this income: "))
-                return year
-                
+                while True:
+                    year = input("Enter the year of this income: ").strip()
+                    if year.isdecimal() and 2000 <= int(year) <= self.year:
+                        return int(year)
+                    print(f"Year must be a whole number from 2000 to {self.year}.")
             else:
                 print("Please type yes or no")
 
-    def income1(self, income, period, label):
-        days = DAYS[period]
+    def income1(self, income, period, label, days):
         self.income_list.append(
             {"amount": income, "period": period, "label": label, "days": days}
         )
         self.balance = self.balance + income
-        print("Income was added to balance")
-        print(f"Balance: {self.balance}")
+        print("Income was added to the balance.")
+        print(f"Balance: {self.balance:,}")
         print()
 
     def range_day(self, income):
-        print(f"Income for the day: {income:.2f}")
+        print(f"Income for the day: {income:,.2f}")
 
     def range_week(self, income):
         week_average = income / 7
-        print(f"Daily average income for this week: {week_average:.2f}")
+        print(f"Daily average income for this week: {week_average:,.2f}")
 
-    def range_month(self, income, name):
-        month_average = income / 30
-        print(f"Daily average income for {name}: {month_average:.2f}")
+    def range_month(self, income, name, days):
+        month_average = income / days
+        print(f"Daily average income for {name}: {month_average:,.2f}")
 
-    def range_year(self, income, year):
-        year_average = income / 365
-        print(f"Daily average income for {year}: {year_average:.2f}")
+    def range_year(self, income, year, days):
+        year_average = income / days
+        print(f"Daily average income for {year}: {year_average:,.2f}")
 
     def add_income_menu(self):
         inc = self.ask_number("Enter income: ")
 
         while True:
-            long = input("Is it income of day/week/month/year? ").lower().strip()
+            long = input("Is this income for a day, week, month or year? ").lower().strip()
             if long in ("day", "week", "month", "year"):
                 break
-            print("Please type day, week, month or year")
+            print("Please type day, week, month or year.")
 
+        days = DAYS[long]
         label = ""
         if long == "month":
-            while label == "":
-                label = input("Which month? ").strip()
+            while True:
+                label = input("Which month? ").strip().capitalize()
+                if label in MONTHS:
+                    break
+                print("Please enter a valid month name, e.g. March.")
+            days = MONTHS[label]
+            if label == "February" and self.year % 4 == 0 and (self.year % 100 != 0 or self.year % 400 == 0):
+                days = 29
         elif long == "year":
-            label = str(self.ask_year())
+            year = self.ask_year()
+            label = str(year)
+            if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):
+                days = 366
 
-        self.income1(inc, long, label)
+        self.income1(inc, long, label, days)
 
         if long == "day":
             self.range_day(inc)
         elif long == "week":
             self.range_week(inc)
         elif long == "month":
-            self.range_month(inc, label)
+            self.range_month(inc, label, days)
         else:
-            self.range_year(inc, label)
+            self.range_year(inc, label, days)
         print()
 
     def outcome1(self, outcome, comment):
         self.outcome_list.append({"amount": outcome, "comment": comment})
         self.balance = self.balance - outcome
-        print("Outcome was taken from balance")
-        print(f"Balance: {self.balance}")
+        print("The expense was deducted from the balance.")
+        print(f"Balance: {self.balance:,}")
         print()
 
     def add_outcome_menu(self):
-        out = self.ask_number("Enter outcome: ")
+        out = self.ask_number("Enter expense: ")
         if out > self.balance:
-            print(f"Insufficient funds! Balance: {self.balance}.")
+            print(f"Insufficient funds! Balance: {self.balance:,}.")
             print()
             return
         comment = input("What was the money spent on? ").strip()
@@ -632,11 +856,11 @@ class Monitoring:
             average = 0
 
         print("==== MONITORING ====")
-        print(f"Balance: {self.balance}")
-        print(f"Total income: {total_income}")
-        print(f"Total outcome: {total_outcome}")
-        print(f"Grand income (excluding outcomes): {grand_income}")
-        print(f"Average daily income (all entries): {average:.2f}")
+        print(f"Balance: {self.balance:,}")
+        print(f"Total income: {total_income:,}")
+        print(f"Total expenses: {total_outcome:,}")
+        print(f"Net income (after expenses): {grand_income:,}")
+        print(f"Average daily income (all entries): {average:,.2f}")
         print()
 
         if self.income_list:
@@ -645,21 +869,21 @@ class Monitoring:
                 text = item["period"]
                 if item["label"] != "":
                     text = text + " " + item["label"]
-                print(f"- {item['amount']}: {text}")
+                print(f"- {item['amount']:,}: {text}")
             print()
 
         if self.outcome_list:
-            print("Spending history:")
+            print("Expense history:")
             for item in self.outcome_list:
-                print(f"- {item['amount']}: {item['comment']}")
+                print(f"- {item['amount']:,}: {item['comment']}")
             print()
 
-    def choice(self):
+    def run(self):
         while True:
-            print("1. Add Income")
-            print("2. Add Outcome")
-            print("3. Show Balance")
-            print("0. Exit")
+            print("1. Add income")
+            print("2. Add expense")
+            print("3. Show balance")
+            print("0. Back")
             try:
                 c = int(input("Choose option 0-3: "))
             except ValueError:
@@ -675,7 +899,6 @@ class Monitoring:
             elif c == 3:
                 self.show_finance()
             elif c == 0:
-                print("Goodbye!")
                 break
             else:
                 print("Only 4 options (0-3)")
@@ -685,45 +908,27 @@ class Monitoring:
 
 
 #6. Debts
-MONTHS = {
-    "January": 31, "February": 29, "March": 31, "April": 30,
-    "May": 31, "June": 30, "July": 31, "August": 31,
-    "September": 30, "October": 31, "November": 30, "December": 31,
-}
 class Debts:
-    def __init__(self, year=2026, today=18, month="November", total_debts=0):
+    def __init__(self, year=2026, today=18, month="November"):
         self.debts_list = []
         self.year = year
         self.today = today
         self.month = month
-        self.total_debts = total_debts
 
     def ask_number(self, text):
         while True:
-            try:
-                number = float(input(text))
-            except ValueError:
-                print("Please enter a number")
+            number = input(text).strip()
+            if not (number.isdecimal() and int(number) > 0):
+                print("Amount must be a whole number greater than 0.")
                 continue
-            if number <= 0:
-                print("Amount must be a number greater than 0")
-                continue
-            return number
-
-    def ask_days(self, txt):
-        while True:
-            day = int(input(txt))
-            if day <0:
-                print("Please enter amount of days.")
-                continue
-            return day
+            return int(number)
 
     def ask_month(self):
         while True:
             month = input("Enter the month of the debt: ").strip().capitalize()
             if month in MONTHS:
                 return month
-            print("Please enter a valid month name, e.g. March")
+            print("Please enter a valid month name, e.g. March.")
 
     def ask_day(self, txt, max_day):
         while True:
@@ -736,7 +941,7 @@ class Debts:
                 print(f"Day must be between 1 and {max_day}.")
                 continue
             return day
-            
+
 
     def pay_debt(self):
         if not self.debts_list:
@@ -744,12 +949,7 @@ class Debts:
             return
 
         while True:
-            try:
-                all_paid = input("Are all debts paid? yes/no ").lower().strip()
-            except ValueError:
-                print("Please enter YES or NO")
-                continue
-
+            all_paid = input("Are all debts paid? (yes/no) ").lower().strip()
             if all_paid == "yes":
                 self.debts_list.clear()
                 print("All debts are paid!")
@@ -757,18 +957,25 @@ class Debts:
                 return
             elif all_paid == "no":
                 break
-            print()
+            print("Please enter only yes or no.")
+        print()
+        self.show_debts()
         while True:
-            number = int(self.ask_number("Which debt is paid? "))
-            if not 1 <= number <= len(self.debts_list):
+            number = input("Which debt is paid? (0 to cancel) ").strip()
+            if number == "0":
+                print("Cancelled.")
+                print()
+                return
+            if not (number.isdecimal() and 1 <= int(number) <= len(self.debts_list)):
                 print("No debt with that number.")
                 continue
+            number = int(number)
             print()
             break
 
         paid = self.debts_list[number - 1]
-        print(f"Amount: {paid['amount']}")
-        print(f"Debt was taken in {paid['date']} {paid['month']}")
+        print(f"Amount: {paid['amount']:,}")
+        print(f"The debt was taken on {paid['date']} {paid['month']} {paid['year']}")
         if paid["comment"]:
             print(f"Comment: {paid['comment']}")
         else:
@@ -784,7 +991,15 @@ class Debts:
                 return
             elif full == "no":
                 while True:
-                    paid_part = self.ask_number("Enter paid amount of debt: ")
+                    paid_part = input("Enter the amount paid (0 to cancel): ").strip()
+                    if paid_part == "0":
+                        print("Cancelled.")
+                        print()
+                        return
+                    if not (paid_part.isdecimal() and int(paid_part) > 0):
+                        print("Amount must be a whole number greater than 0.")
+                        continue
+                    paid_part = int(paid_part)
                     if paid_part > paid["amount"]:
                         print("Paid amount is bigger than the debt.")
                         print()
@@ -799,21 +1014,21 @@ class Debts:
                 else:
                     print()
                     print(f"Debt {paid_percent:.2f}% paid")
-                    print(f"Remaining: {paid['amount']}")
+                    print(f"Remaining: {paid['amount']:,}")
                     print()
                 return
             else:
                 print("Only yes or no")
             print()
-        
+
 
     def add_debt(self):
         amount = self.ask_number("Enter amount of new debt: ")
-        comment = input("Enter the comment (press ENTER to skip): ")
+        comment = input("Enter the comment (press ENTER to skip): ").strip()
         print()
 
         while True:
-            when = input("Was debt got today? (yes/no) ").lower().strip()
+            when = input("Was the debt taken today? (yes/no) ").lower().strip()
             if when in ("yes", "no"):
                 break
             print("Only yes or no")
@@ -821,17 +1036,38 @@ class Debts:
         if when == "yes":
             day = self.today
             month = self.month
+            year = self.year
         else:
-            month = self.ask_month()
-            day = self.ask_day("Enter the day of the month: ", MONTHS[month])
+            while True:
+                year = input("Enter the year of the debt: ").strip()
+                if year.isdecimal() and 2000 <= int(year) <= self.year:
+                    year = int(year)
+                    break
+                print(f"Year must be a whole number from 2000 to {self.year}.")
+            while True:
+                month = self.ask_month()
+                max_day = MONTHS[month]
+                if month == "February" and year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):
+                    max_day = 29
+                day = self.ask_day("Enter the day of the month: ", max_day)
+                if year < self.year:
+                    break
+                for number, name in enumerate(MONTHS, start=1):
+                    if name == month:
+                        debt_month = number
+                    if name == self.month:
+                        this_month = number
+                if debt_month < this_month or (debt_month == this_month and day <= self.today):
+                    break
+                print("The date cannot be in the future.")
 
-        self.debts_list.append({"amount": amount, "date": day, "month": month, "comment": comment})
+        self.debts_list.append({"amount": amount, "date": day, "month": month, "year": year, "comment": comment})
         print("Debt was added.")
         print()
 
         print("All debts:")
         for i, item in enumerate(self.debts_list, start=1):
-            print(f"{i}. {item['amount']}: {item['date']} {item['month']}")
+            print(f"{i}. {item['amount']:,}: {item['date']} {item['month']} {item['year']}")
             if item["comment"]:
                 print(f"Comment: {item['comment']}")
             else:
@@ -840,17 +1076,17 @@ class Debts:
 
 
     def show_debts(self):
-        self.total_debts = sum(item["amount"] for item in self.debts_list)
+        total_debts = sum(item["amount"] for item in self.debts_list)
         print("==== DEBTS ====")
-        print(f"Total debts: {self.total_debts}")
+        print(f"Total debts: {total_debts:,}")
         print()
         print("==== DEBTS HISTORY ====")
         if not self.debts_list:
             print("Khanate has no debts")
         else:
-            for debt in self.debts_list:
-                print(f"Amount: {debt['amount']}")
-                print(f"Date: {debt['date']} {debt['month']}")
+            for i, debt in enumerate(self.debts_list, start=1):
+                print(f"{i}. Amount: {debt['amount']:,}")
+                print(f"Date: {debt['date']} {debt['month']} {debt['year']}")
                 if debt["comment"]:
                     print(f"Comment: {debt['comment']}")
                 else:
@@ -859,12 +1095,12 @@ class Debts:
         print()
 
 
-    def choice1(self):
+    def run(self):
         while True:
             print("1. Add debt")
             print("2. Pay debt")
-            print("3. Show Debts")
-            print("0. Exit")
+            print("3. Show debts")
+            print("0. Back")
             try:
                 d = int(input("Choose option 0-3: "))
             except ValueError:
@@ -872,7 +1108,7 @@ class Debts:
                 print()
                 continue
             print()
-            
+
             if d == 1:
                 self.add_debt()
             elif d == 2:
@@ -889,26 +1125,34 @@ class Debts:
 
 
 #0. Main Menu program
-while True:
-    Main_menu()
-    try:
-        main_choice = int(input("Enter the option 0-6: "))
+if __name__ == "__main__":
+    employees = Employees()
+    meals = Meals()
+    reviews = ReviewList()
+    weaknesses = Weaknesses()
+    monitoring = Monitoring()
+    debts = Debts()
+    while True:
+        Main_menu()
+        try:
+            main_choice = int(input("Enter an option (0-6): "))
+        except ValueError:
+            print("Please enter a number 0-6")
+            continue
         if main_choice == 1:
-            Employees().run()
+            employees.run()
         elif main_choice == 2:
-            print("There will be Meals program")
+            meals.run()
         elif main_choice == 3:
-            ReviewList().choice()
+            reviews.run()
         elif main_choice == 4:
-            Weaknesses().run()
+            weaknesses.run()
         elif main_choice == 5:
-            Monitoring().choice()
+            monitoring.run()
         elif main_choice == 6:
-            Debts().choice1()
+            debts.run()
         elif main_choice == 0:
-            print("Good bye.")
+            print("Goodbye.")
             break
         else:
             print("Please enter a number 0-6")
-    except ValueError:
-        print("Please enter a number 0-6")
