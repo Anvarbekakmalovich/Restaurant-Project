@@ -3,8 +3,8 @@ class Weaknesses:
         self.problems = [
             "Several chairs are broken",
             "Old menu design",
-            "Old design of a building",
-            "lack of space for children playground in the ground floor",
+            "Outdated building design",
+            "Lack of space for a children's playground on the ground floor",
             "Lack of waiters",
             "Lack of cleaners",
             "Poor ventilation in the kitchen",
@@ -12,19 +12,21 @@ class Weaknesses:
             "Weak Wi-Fi signal",
             "Noisy air conditioning"
         ]
-        self.history = []  
+        self.history = []
 
     def ask_solution(self, problem):
         while True:
-            solution = input(f'How was "{problem}" solved?: ').strip()
+            solution = input(f'How was "{problem}" solved? (0 to stop): ').strip()
+            if solution == "0":
+                return ""
             if solution == "":
-                print("Please enter a solution")
+                print("Please enter a solution.")
                 continue
             return solution
 
     def show(self):
         if not self.problems:
-            print("--! No Problems found !--")
+            print("--! No problems found !--")
             print()
         else:
             print("==== WEAKNESSES ====")
@@ -53,19 +55,26 @@ class Weaknesses:
         while True:
             answer = input("Mark all problems as solved? (yes/no): ").strip().lower()
             if answer == "yes":
-                for problem in self.problems:                 
-                    solution = self.ask_solution(problem)     
-                    self.history.append((problem, solution))  
-                self.problems.clear()
-                print("All problems are solved")
+                solved = 0
+                for problem in self.problems:
+                    solution = self.ask_solution(problem)
+                    if solution == "":
+                        break
+                    self.history.append((problem, solution))
+                    solved += 1
+                self.problems = self.problems[solved:]
+                if self.problems:
+                    print(f"Stopped. {solved} problem(s) marked as solved.")
+                else:
+                    print("All problems are solved.")
                 print()
                 break
             elif answer == "no":
-                print("Problems are not deleted.")
+                print("No problems were marked as solved.")
                 print()
                 break
             else:
-                print("Please enter only YES or NO")
+                print("Please enter only yes or no.")
 
     def solve_one(self):
         if not self.problems:
@@ -76,7 +85,7 @@ class Weaknesses:
             try:
                 number = int(input("Which problem is solved? (0 to exit): "))
             except ValueError:
-                print("Please enter only number")
+                print("Please enter numbers only.")
                 continue
             if number == 0:
                 break
@@ -84,36 +93,43 @@ class Weaknesses:
                 print()
                 print(self.problems[number-1])
                 while True:
-                    sure = input("Is that problem solved? (yes/no): ").strip().lower() 
+                    sure = input("Is that problem solved? (yes/no): ").strip().lower()
                     if sure == "yes":
-                        problem = self.problems[number - 1]       
-                        solution = self.ask_solution(problem)     
-                        self.history.append((problem, solution))  
+                        problem = self.problems[number - 1]
+                        solution = self.ask_solution(problem)
+                        if solution == "":
+                            print("Cancelled.")
+                            break
+                        self.history.append((problem, solution))
                         self.problems.pop(number - 1)
-                        print("Problem is solved")
+                        print("Problem marked as solved.")
                         print()
                         break
                     elif sure == "no":
                         print("Problem is not solved.")
                         break
                     else:
-                        print("Please enter yes or no.")
+                        print("Please enter only yes or no.")
                 if not self.problems:
                     print("--! All problems are solved !--")
                     print()
                     break
             else:
-                print("Problem is not found")
+                print("Problem not found.")
 
     def add(self):
         while True:
             text = input("Enter new weakness: ").strip()
             if text == "":
-                print("Please enter a weakness")
+                print("Please enter a weakness.")
                 print()
                 continue
+            if text.lower() in [problem.lower() for problem in self.problems]:
+                print("This weakness is already on the list.")
+                print()
+                return
             self.problems.append(text)
-            print("Weakness is added")
+            print("Weakness added.")
             print()
             break
 
@@ -122,11 +138,11 @@ class Weaknesses:
             print()
             self.show()
             print()
-            print("1 Mark all problems as solved")
-            print("2 Mark a problem as solved")
-            print("3 Add a weakness")
-            print("4 Show history")              
-            print("0 Back")
+            print("1. Mark all problems as solved")
+            print("2. Mark a problem as solved")
+            print("3. Add a weakness")
+            print("4. Show history")
+            print("0. Back")
             print()
             choice = input("Choose: ").strip()
 
@@ -136,13 +152,12 @@ class Weaknesses:
                 self.solve_one()
             elif choice == "3":
                 self.add()
-            elif choice == "4":                  
-                self.show_history()             
+            elif choice == "4":
+                self.show_history()
             elif choice == "0":
                 return
             else:
-                print("Please choose 0-4")       
-
+                print("Please choose 0-4")      
 
 if __name__ == "__main__":
     Weaknesses().run()
