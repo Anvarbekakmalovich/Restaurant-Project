@@ -1,24 +1,43 @@
-# Khanate Restaurant Management
+# 🍽️ Khanate Restaurant Management System
 
-A Python-based restaurant management system built as a team project assigned by PCAD. The application brings day-to-day restaurant operations together in one place — from managing the menu and tracking employee salaries to handling debts, monitoring performance, and reviewing customer feedback.
+A comprehensive, terminal-based **Restaurant Management System** built in pure Python. Designed for **Khanate Restaurant**, this CLI application streamlines daily hospitality operations—including multi-floor staff & payroll management, digital menu administration, customer review handling, facility issue tracking, financial monitoring, and debt management.
 
-## Features
+---
 
-- **Menu & Meals Management** — Organize dishes, update menu items, and keep meal details structured.
-- **Employees & Salaries** — Maintain staff records and manage monthly salary calculations.
-- **Debt Tracking** — Keep a clear record of pending payments and customer or supplier debts.
-- **Operations Monitoring** — Track overall restaurant activity and key operational metrics.
-- **Customer Reviews & Weaknesses Analysis** — Collect visitor feedback and identify areas where service or operations can be improved.
+## ✨ Key Features
 
-## Project Structure
+### 1. 👥 Employees & Payroll Management (`Employees`)
+* **Multi-Department Directory:** Pre-configured organizational structure covering **1st Floor**, **2nd Floor**, **3rd Floor**, **Media**, **Management**, and **Basement (Kitchen & Stewarding)** roles.
+* **Full CRUD Operations:** View formatted employee rosters with salaries, hire new staff with auto-incrementing IDs, edit existing records (preserving unchanged fields), and process terminations with confirmation prompts.
+
+### 2. 🍲 Digital Menu Management (`Meals`)
+* **Categorized Menu:** Supports structured dish categories (*Seafood / Дары моря*, *Pasta / Паста*, *Steaks & Grill / Стейк*) with formatted pricing in UZS.
+* **Dynamic Menu Control:** Add new dishes with automatic unique key generation, update dish names or prices, and remove discontinued items safely.
+
+### 3. ⭐ Customer Reviews & Reputation (`ReviewList`)
+* **Formatted Feedback Feed:** Displays customer ratings (1–5 stars), dates, wrapped review text, and anonymous author handling.
+* **Management Replies:** Respond directly to customer feedback, overwrite existing replies with confirmation, and filter answered reviews.
+
+### 4. 🔧 Operational Weaknesses Tracker (`Weaknesses`)
+* **Issue Logging:** Tracks facility, staffing, and service bottlenecks (e.g., kitchen ventilation, seating repairs, Wi-Fi coverage) while preventing duplicate entries.
+* **Resolution Audit Trail:** Mark individual or all issues as resolved with mandatory resolution notes, automatically archiving them into a **Solved History** log.
+
+### 5. 📊 Financial Monitoring (`Monitoring`)
+* **Period-Based Income Tracking:** Record revenue by **day**, **week**, **month**, or **year** with leap-year calendar validation and automatic daily average income calculations.
+* **Expense & Overdraft Control:** Log operational expenses with real-time balance checks to prevent negative balances.
+* **Financial Summary:** View current balance, total income, total expenses, net profit, and itemized transaction histories.
+
+### 6. 💳 Debt & Liability Ledger (`Debts`)
+* **Validated Debt Recording:** Log liabilities for the current date or historical dates (with strict calendar and future-date validation).
+* **Flexible Repayment:** Clear all debts, pay off individual debts in full, or record partial payments with automatic percentage-paid and remaining-balance calculations.
+
+---
+
+## 🏗️ Project Architecture
 
 ```text
-Restaurant-Project/
-├── Khanate_Restaurant_Management.py   # Main entry point connecting all modules
-├── meals.py                           # Menu and dishes management
-├── Employees_and_Salaries.py          # Staff database and salary handling
-├── Debts.py                           # Debt and payment tracking
-├── Monitoring.py                      # General activity and performance monitoring
-├── reviewlist.py                      # Customer reviews and ratings
-├── weaknesses.py                      # Service issues and improvement tracking
-└── README.md                          # Project documentation
+Khanate-Restaurant-Management/
+│
+├── Khanate_Restaurant_Management.py   # Main application entry point & core classes
+├── README.md                          # Project documentation
+└── LICENSE                            # MIT Licensem
