@@ -54,8 +54,8 @@ Python programs do not need to be compiled.
 
 
 **Main menu**
+<img width="437" height="323" alt="image" src="https://github.com/user-attachments/assets/cd4bb574-640a-4ec8-9c9f-89d3a02987b2" />
 
-![Main menu](screenshots/main_menu.png)
 
 **Employees and salaries**
 
