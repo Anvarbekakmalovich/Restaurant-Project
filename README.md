@@ -59,24 +59,32 @@ Python programs do not need to be compiled.
 
 **Employees and salaries**
 
-![Employees](screenshots/employees.png)
+<img width="1096" height="1231" alt="image" src="https://github.com/user-attachments/assets/8937a919-8fe0-4fcf-9c13-69d79dbdff63" />
+<img width="1073" height="635" alt="image" src="https://github.com/user-attachments/assets/8171c3de-d807-4ae2-acfd-3d7bc3ec13cf" />
+
+
 
 **Meals**
 
-![Meals](screenshots/meals.png)
+<img width="488" height="914" alt="image" src="https://github.com/user-attachments/assets/c1898d88-704c-40fa-a7fb-67380734687c" />
+
 
 **Customer reviews**
 
-![Reviews](screenshots/reviews.png)
+<img width="493" height="1244" alt="image" src="https://github.com/user-attachments/assets/4ba58275-e681-4a23-844a-3c4390527085" />
+
 
 **Weaknesses and history**
 
-![Weaknesses](screenshots/weaknesses.png)
+<img width="627" height="584" alt="image" src="https://github.com/user-attachments/assets/0676fe6f-b316-4c8c-bd9d-fdfb069357a6" />
+
 
 **Monitoring (finances)**
 
-![Monitoring](screenshots/monitoring.png)
+<img width="436" height="551" alt="image" src="https://github.com/user-attachments/assets/1135e0ba-0ca7-4b5b-a925-d1327e6b1aca" />
+
 
 **Debts**
 
-![Debts](screenshots/debts.png)
+<img width="441" height="514" alt="image" src="https://github.com/user-attachments/assets/db150081-22a5-409e-839d-6b9cd62904f3" />
+
